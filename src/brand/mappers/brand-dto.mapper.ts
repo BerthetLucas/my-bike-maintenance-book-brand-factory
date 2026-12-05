@@ -1,7 +1,9 @@
 import { Brand } from 'src/domain/brand.model';
 import { BrandResponseDto } from '../dto/brand-response.dto';
 import { BrandRequestDto } from '../dto/brand-request.dto';
+import { Injectable } from '@nestjs/common';
 
+@Injectable()
 export class BrandDtoMapper {
   toDto(brand: Brand): BrandResponseDto {
     return {

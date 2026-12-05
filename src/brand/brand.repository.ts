@@ -58,11 +58,10 @@ export class BrandRepository {
   }
 
   async delete(id: string): Promise<void> {
-    const brandToDelete = await this.db
+    const [brandToDelete] = await this.db
       .select()
       .from(brandTable)
-      .where(eq(brandTable.id, id))
-      .limit(1);
+      .where(eq(brandTable.id, id));
 
     if (!brandToDelete) {
       throw new BrandNotFoundError('This brand does not exist');

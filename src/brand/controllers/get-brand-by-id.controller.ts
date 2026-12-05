@@ -14,7 +14,7 @@ export class GetBrandByIdController {
 
   @Get(':id')
   async getBrandById(
-    @Param('id') { id }: BrandRequestDto,
+    @Param() { id }: BrandRequestDto,
   ): Promise<BrandResponseDto> {
     try {
       const brand = await this.usecase.execute(id);
