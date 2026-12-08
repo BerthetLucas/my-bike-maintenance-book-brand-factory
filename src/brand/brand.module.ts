@@ -9,12 +9,15 @@ import { BrandDtoMapper } from './mappers/brand-dto.mapper';
 import { CreateBrandUseCase } from './use-cases/create-brand.use-case';
 import { NewBrandMapper } from './mappers/new-brand-mapper';
 import { CreateBrandController } from './controllers/create-brand.controller';
+import { DeleteBrandController } from './controllers/delete-brand.controller';
+import { DeleteBrandUseCase } from './use-cases/delete-brand.use-case';
 
 @Module({
   controllers: [
     GetBrandByIdController,
     GetBrandsController,
     CreateBrandController,
+    DeleteBrandController,
   ],
   providers: [
     BrandRepository,
@@ -24,6 +27,7 @@ import { CreateBrandController } from './controllers/create-brand.controller';
     BrandDtoMapper,
     NewBrandMapper,
     CreateBrandUseCase,
+    DeleteBrandUseCase,
   ],
 })
 export class BrandModule {}

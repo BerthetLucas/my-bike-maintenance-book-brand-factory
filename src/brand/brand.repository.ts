@@ -35,26 +35,9 @@ export class BrandRepository {
   }
 
   async create(newBrand: NewBrand): Promise<void> {
-    console.log('Creating new brand:', newBrand);
-
     const drizzleBrand = this.newBrandMapper.fromDomain(newBrand);
 
     await this.db.insert(brandTable).values(drizzleBrand);
-  }
-
-  async update(brand: Brand): Promise<Brand> {
-    const drizzleBrand = this.drizzleBrandMapper.fromDomain(brand);
-    const [updatedBrand] = await this.db
-      .update(brandTable)
-      .set(drizzleBrand)
-      .where(eq(brandTable.id, brand.getBrandId()))
-      .returning();
-
-    if (!updatedBrand) {
-      throw new BrandNotFoundError('This brand does not exist');
-    }
-
-    return this.drizzleBrandMapper.toDomain(updatedBrand);
   }
 
   async delete(id: string): Promise<void> {
