@@ -2,16 +2,18 @@ import { Injectable } from '@nestjs/common';
 import { InjectDrizzle } from '@nestjs/drizzle';
 import type { NodePgDatabase } from 'drizzle-orm/node-postgres';
 import { brand as brandTable } from 'src/db/schema';
-import { Brand } from 'src/domain/brand.model';
+import { Brand, NewBrand } from 'src/domain/brand.model';
 import { DrizzleBrandMapper } from './mappers/drizzle-brand.mapper';
 import { eq } from 'drizzle-orm';
 import { BrandNotFoundError } from 'src/domain/errors/brand-not-found.error';
+import { NewBrandMapper } from './mappers/new-brand-mapper';
 
 @Injectable()
 export class BrandRepository {
   constructor(
     @InjectDrizzle() private readonly db: NodePgDatabase,
     private readonly drizzleBrandMapper: DrizzleBrandMapper,
+    private readonly newBrandMapper: NewBrandMapper,
   ) {}
 
   async findAll(): Promise<Brand[]> {
@@ -32,14 +34,12 @@ export class BrandRepository {
     return this.drizzleBrandMapper.toDomain(brand);
   }
 
-  async create(brand: Brand): Promise<Brand> {
-    const drizzleBrand = this.drizzleBrandMapper.fromDomain(brand);
-    const [createdBrand] = await this.db
-      .insert(brandTable)
-      .values(drizzleBrand)
-      .returning();
+  async create(newBrand: NewBrand): Promise<void> {
+    console.log('Creating new brand:', newBrand);
 
-    return this.drizzleBrandMapper.toDomain(createdBrand);
+    const drizzleBrand = this.newBrandMapper.fromDomain(newBrand);
+
+    await this.db.insert(brandTable).values(drizzleBrand);
   }
 
   async update(brand: Brand): Promise<Brand> {
