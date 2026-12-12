@@ -13,6 +13,8 @@ export class DeleteBrandController {
 
   @Delete(':id')
   async deleteBrand(@Param() dto: BrandRequestDto): Promise<void> {
+    console.log(dto);
+
     try {
       const idToDelete = this.mapper.fromDto(dto);
 
