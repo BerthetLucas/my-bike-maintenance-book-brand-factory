@@ -9,12 +9,12 @@ export class CreateBrandUseCase {
     private readonly brandRepository: BrandRepository,
     private readonly producerService: ProducerService,
   ) {}
-  async execute(newBrand: NewBrand) {
-    await this.brandRepository.create(newBrand);
+  async execute(newBrand: NewBrand): Promise<void> {
+    const brand = await this.brandRepository.create(newBrand);
 
     await this.producerService.sendMessage({
       type: 'brand.created',
-      data: newBrand,
+      data: { ...brand },
     });
   }
 }

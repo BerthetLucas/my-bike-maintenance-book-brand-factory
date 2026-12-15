@@ -34,10 +34,15 @@ export class BrandRepository {
     return this.drizzleBrandMapper.toDomain(brand);
   }
 
-  async create(newBrand: NewBrand): Promise<void> {
+  async create(newBrand: NewBrand): Promise<Brand> {
     const drizzleBrand = this.newBrandMapper.fromDomain(newBrand);
 
-    await this.db.insert(brandTable).values(drizzleBrand);
+    const [createdBrand] = await this.db
+      .insert(brandTable)
+      .values(drizzleBrand)
+      .returning();
+
+    return this.drizzleBrandMapper.toDomain(createdBrand);
   }
 
   async delete(id: string): Promise<void> {
